@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Preeklampsia - Deteksi Albumin & Tekanan Darah</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-stethoscope"></i> Analisis Preeklampsia</h1>
+            <p class="subtitle">Analisis strip tes albumin dan tekanan darah untuk deteksi preeklampsia</p>
+        </header>
+
+        <main>
+            <div class="app-container">
+                <!-- Bagian Input Data Pasien -->
+                <section class="input-section card">
+                    <h2><i class="fas fa-user-circle"></i> Data Pasien</h2>
+                    <div class="form-group">
+                        <label for="patient-name">Nama Pasien</label>
+                        <input type="text" id="patient-name" placeholder="Masukkan nama pasien">
+                    </div>
+                    <div class="form-group">
+                        <label for="patient-age">Usia Kehamilan (minggu)</label>
+                        <input type="number" id="patient-age" min="1" max="45" placeholder="Contoh: 28">
+                    </div>
+                    <div class="form-group">
+                        <label for="patient-age">Berat Badan</label>
+                        <input type="number" id="patient-age" min="1" max="100" placeholder="contoh: 45">
+                    </div>
+                    <div class="form-group">
+                        <label for="patient-age">Tinggi Badan</label>
+                        <input type="number" id="patient-age" min="1" max="200" placeholder="contoh: 140">
+                    </div>
+                </section>
+
+                <!-- Bagian Input Tekanan Darah -->
+                <section class="pressure-section card">
+                    <h2><i class="fas fa-heartbeat"></i> Tekanan Darah</h2>
+                    <div class="pressure-inputs">
+                        <div class="form-group">
+                            <label for="systolic">Sistolik (mmHg)</label>
+                            <input type="number" id="systolic" min="50" max="250" placeholder="Contoh: 140">
+                        </div>
+                        <div class="form-group">
+                            <label for="diastolic">Diastolik (mmHg)</label>
+                            <input type="number" id="diastolic" min="30" max="150" placeholder="Contoh: 90">
+                        </div>
+                    </div>
+                    <div class="pressure-info">
+                        <p><i class="fas fa-info-circle"></i> Tekanan darah normal: ≤140/90 mmHg</p>
+                    </div>
+                </section>
+
+                <!-- Bagian Upload Foto Strip Albumin -->
+                <section class="camera-section card">
+                    <h2><i class="fas fa-camera"></i> Analisis Strip Tes Albumin</h2>
+                    
+                    <div class="upload-options">
+                        <div class="option active" id="upload-option">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload Foto</span>
+                        </div>
+                        <div class="option" id="camera-option">
+                            <i class="fas fa-camera"></i>
+                            <span>Gunakan Kamera</span>
+                        </div>
+                    </div>
+
+                    <!-- Area Upload Foto -->
+                    <div class="upload-area" id="upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Seret dan lepas foto strip albumin di sini</p>
+                        <p class="upload-subtext">atau</p>
+                        <button class="btn" id="browse-btn">Pilih File</button>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+
+                    <!-- Area Kamera -->
+                    <div class="camera-area" id="camera-area" style="display: none;">
+                        <div class="camera-preview">
+                            <video id="camera-view" autoplay playsinline></video>
+                            <canvas id="camera-canvas" style="display: none;"></canvas>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="btn btn-secondary" id="start-camera">
+                                <i class="fas fa-video"></i> Hidupkan Kamera
+                            </button>
+                            <button class="btn btn-primary" id="capture-btn" disabled>
+                                <i class="fas fa-camera"></i> Ambil Foto
+                            </button>
+                            <button class="btn btn-secondary" id="stop-camera" disabled>
+                                <i class="fas fa-stop"></i> Matikan Kamera
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Preview Gambar -->
+                    <div class="image-preview" id="image-preview">
+                        <h3>Preview Strip Albumin</h3>
+                        <div class="preview-container">
+                            <img id="preview-image" src="" alt="Preview">
+                            <div class="no-preview" id="no-preview">
+                                <i class="fas fa-image"></i>
+                                <p>Belum ada gambar</p>
+                            </div>
+                        </div>
+                        <div class="preview-controls">
+                            <button class="btn btn-secondary" id="remove-image">
+                                <i class="fas fa-trash"></i> Hapus Gambar
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bagian Analisis -->
+                <section class="analysis-section card">
+                    <h2><i class="fas fa-flask"></i> Analisis Albumin</h2>
+                    <div class="albumin-level">
+                        <label for="albumin-result">Perkiraan Kadar Albumin (mg/dL)</label>
+                        <div class="result-display">
+                            <input type="number" id="albumin-result" placeholder="0" readonly>
+                            <span>mg/dL</span>
+                        </div>
+                        <div class="level-indicator">
+                            <div class="indicator-track">
+                                <div class="indicator-fill" id="albumin-indicator"></div>
+                            </div>
+                            <div class="indicator-labels">
+                                <span>Normal</span>
+                                <span>Rendah</span>
+                                <span>Sedang</span>
+                                <span>Tinggi</span>
+                            </div>
+                        </div>
+                        <p class="level-info" id="albumin-info">Belum ada analisis albumin</p>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-analyze" id="analyze-btn">
+                        <i class="fas fa-play"></i> Analisis Sekarang
+                    </button>
+                </section>
+
+                <!-- Hasil Analisis -->
+                <section class="result-section card">
+                    <h2><i class="fas fa-clipboard-check"></i> Hasil Analisis Preeklampsia</h2>
+                    <div class="result-container">
+                        <div class="result-status" id="result-status">
+                            <div class="status-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="status-text">
+                                <h3>Menunggu Analisis</h3>
+                                <p>Silakan masukkan data tekanan darah dan upload foto strip albumin</p>
+                            </div>
+                        </div>
+                        
+                        <div class="result-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Nama Pasien:</span>
+                                <span class="detail-value" id="result-name">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Usia Kehamilan:</span>
+                                <span class="detail-value" id="result-age">- minggu</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Tekanan Darah:</span>
+                                <span class="detail-value" id="result-pressure">-/- mmHg</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Kadar Albumin:</span>
+                                <span class="detail-value" id="result-albumin">- mg/dL</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Status Tekanan Darah:</span>
+                                <span class="detail-value" id="result-pressure-status">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Status Albumin:</span>
+                                <span class="detail-value" id="result-albumin-status">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="recommendation" id="recommendation">
+                            <h4><i class="fas fa-lightbulb"></i> Rekomendasi</h4>
+                            <p>Setelah data dimasukkan, sistem akan memberikan rekomendasi berdasarkan hasil analisis.</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary" id="reset-btn">
+                        <i class="fas fa-redo"></i> Reset Analisis
+                    </button>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p><strong>Disclaimer:</strong> Aplikasi ini hanya sebagai alat bantu skrining. Diagnosis akhir harus ditentukan oleh tenaga medis profesional.</p>
+            <p class="copyright">© 2023 Aplikasi Analisis Preeklampsia</p>
+        </footer>
+    </div>
+
+    <!-- Modal untuk informasi -->
+    <div class="modal" id="info-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-info-circle"></i> Panduan Penggunaan</h3>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Cara menggunakan aplikasi:</strong></p>
+                <ol>
+                    <li>Isi data pasien dan tekanan darah</li>
+                    <li>Upload foto strip tes albumin atau ambil foto menggunakan kamera</li>
+                    <li>Sistem akan menganalisis kadar albumin dari foto</li>
+                    <li>Tekan tombol "Analisis Sekarang" untuk mendapatkan hasil</li>
+                    <li>Hasil akan menunjukkan kemungkinan preeklampsia berdasarkan kriteria:
+                        <ul>
+                            <li><strong>Preeklampsia:</strong> Tekanan darah ≥140/90 mmHg DAN albuminuria ≥300 mg/dL</li>
+                            <li><strong>Normal:</strong> Tekanan darah <140/90 mmHg DAN albuminuria <300 mg/dL</li>
+                        </ul>
+                    </li>
+                </ol>
+                <p><strong>Interpretasi kadar albumin:</strong></p>
+                <ul>
+                    <li><span class="normal">Normal:</span> < 30 mg/dL</li>
+                    <li><span class="low">Rendah:</span> 30-99 mg/dL</li>
+                    <li><span class="medium">Sedang:</span> 100-299 mg/dL</li>
+                    <li><span class="high">Tinggi (albuminuria):</span> ≥300 mg/dL</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
